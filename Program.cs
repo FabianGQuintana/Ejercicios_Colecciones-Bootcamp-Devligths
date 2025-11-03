@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections;
+using System.Diagnostics;
 using System.Reflection.PortableExecutable;
 
 namespace Ejercicios_Colecciones
@@ -183,6 +184,160 @@ namespace Ejercicios_Colecciones
             #endregion
 
             #region Ejercicio 6
+
+            ////Variables
+
+            //const int DIAS = 7;
+            //const int SEMANAS = 5;
+            //const int DIAS_DEL_MES = 31;
+
+            //int[,] temperatura = new int[SEMANAS, DIAS];
+
+            //string[] nombresDias =
+            //{
+            //  "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"
+            //};
+
+            //Random random = new Random();
+            //int diaActual = 1;
+
+            //// Cargar matriz con temperaturas aleatorias
+            //for (int semana = 0; semana < SEMANAS; semana++)
+            //{
+            //    for (int dia = 0; dia < DIAS; dia++)
+            //    {
+            //        if (diaActual <= DIAS_DEL_MES)
+            //        {
+            //            temperatura[semana, dia] = random.Next(7,39);
+            //            diaActual++;
+            //        }
+            //        else
+            //        {
+            //            temperatura[semana, dia] = -1;
+            //        }
+            //    }
+            //}
+
+            ////Imprimir las temperaturas de mayo utilizando mi metodo auxiliar.
+            //aux.ImprimirTabla("Temperatura de la cabina de pago", temperatura);
+
+            ////A) max y min  en temperaturas.
+            //Console.WriteLine("*) Máx y mín de cada semana:");
+            //for (int semana = 0; semana < SEMANAS; semana++)
+            //{
+
+            //    int max = int.MinValue;
+            //    int min = int.MaxValue;
+            //    int diaMax = -1;
+            //    int diaMin = -1;
+
+            //    for (int dia = 0; dia < DIAS; dia++)
+            //    {
+            //        int temp = temperatura[semana, dia];
+            //        if (temp == -1) continue; // no es un día válido
+
+            //        if (temp > max)
+            //        {
+            //            max = temp;
+            //            diaMax = dia;
+            //        }
+
+            //        if (temp < min)
+            //        {
+            //            min = temp;
+            //            diaMin = dia;
+            //        }
+            //    }
+
+            //    Console.WriteLine(
+            //        $"Semana {semana + 1}: Máx = {max}° ({nombresDias[diaMax]}), Mín = {min}° ({nombresDias[diaMin]})");
+            //}
+            //Console.WriteLine();
+
+            ////B) Promedio
+            //Console.WriteLine("*) Promedio de temperatura de cada semana:");
+            //for (int semana = 0; semana < SEMANAS; semana++)
+            //{
+            //    int suma = 0;
+            //    int contador = 0;
+
+            //    for (int dia = 0; dia < DIAS; dia++)
+            //    {
+            //        int temp = temperatura[semana, dia];
+            //        if (temp == -1) continue;
+
+            //        suma += temp;
+            //        contador++;
+            //    }
+
+            //    double promedio = contador > 0 ? (double)suma / contador : 0;
+            //    Console.WriteLine($"Semana {semana + 1}: promedio = {promedio:F2}°");
+            //}
+            //Console.WriteLine();
+
+            ////C) temp mas alta del mes y su dia.
+            //Console.WriteLine("*) Temperatura más alta del MES y su día:");
+            //int maxMes = int.MinValue;
+            //int semanaMax = -1;
+            //int diaMaxMes = -1;
+            //int numDiaMax = -1;
+
+
+            //diaActual = 1;
+            //for (int semana = 0; semana < SEMANAS; semana++)
+            //{
+            //    for (int dia = 0; dia < DIAS; dia++)
+            //    {
+            //        int temp = temperatura[semana, dia];
+            //        if (temp == -1) continue;
+
+            //        if (temp > maxMes)
+            //        {
+            //            maxMes = temp;
+            //            semanaMax = semana;
+            //            diaMaxMes = dia;
+            //            numDiaMax = diaActual;
+            //        }
+
+            //        diaActual++;
+            //    }
+            //}
+
+            //Console.WriteLine(
+            //    $"La temperatura más alta del mes fue {maxMes}° el día {nombresDias[diaMaxMes]} {numDiaMax} de mayo (semana {semanaMax + 1}).");
+
+            #endregion
+
+            #region Ejercicio 7
+            //matriz de tablas de multiplicar del 1 al 9.
+
+            //int[,] matriz = new int[10, 10];
+
+
+            ////cargando matriz del 0 al 9
+            //for (int i = 0; i < matriz.GetLength(0); i++) 
+            //{
+            //    matriz[i, 0] = i;
+            //    matriz[0, i] = i;
+            //}
+
+            ////Cargando toda la matriz.
+            //for(int fila = 1; fila < matriz.GetLength(0); fila++)
+            //{
+            //    for (int col = 1; col < matriz.GetLength(1); col++)
+            //    {
+            //        matriz[fila, col] = matriz[fila, 0] * matriz[0, col];
+            //    }
+            //}
+
+            ////mostrando matriz.
+            //aux.ImprimirTabla("tablas de multiplicar (1-9)", matriz);
+
+            #endregion
+
+            #region Ejercicio 8
+            string[,] matriz = new string[10,10];
+
 
             #endregion
         }

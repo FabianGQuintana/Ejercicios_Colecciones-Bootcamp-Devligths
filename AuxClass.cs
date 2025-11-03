@@ -4,6 +4,7 @@ namespace Ejercicios_Colecciones
 {
     internal class AuxClass
     {
+        //Metodo para imprimir matriz de strings.
         public void ImprimirTabla(string titulo, List<string> elementos)
         {
             Console.WriteLine(new string('=', 70));
@@ -34,6 +35,56 @@ namespace Ejercicios_Colecciones
             }
             Console.WriteLine(new string('=', 70));
             Console.WriteLine();
+        }
+
+        // método para imprimir matrices de enteros.
+        public void ImprimirTabla(string titulo, int[,] matriz)
+        {
+            int filas = matriz.GetLength(0);
+            int cols = matriz.GetLength(1);
+
+            // ancho de cada celda (4 es suficiente: " 35" o "-- ")
+            int cellWidth = 4;
+
+            // ancho total: borde izq "|| " + cols*cw + " ||"
+            int totalWidth = 3 + cols * cellWidth + 3; // 3 = "|| ", 3 = " ||"
+
+            // línea superior
+            Console.WriteLine(new string('=', totalWidth));
+
+            // título centrado según el ancho real
+            string tituloCentrado = CentrarTexto($" {titulo} ", totalWidth);
+            Console.WriteLine(tituloCentrado);
+
+            // segunda línea
+            Console.WriteLine(new string('=', totalWidth));
+
+            // filas
+            for (int i = 0; i < filas; i++)
+            {
+                Console.Write("|| ");
+                for (int j = 0; j < cols; j++)
+                {
+                    string valor = matriz[i, j] == -1 ? "--" : matriz[i, j].ToString();
+                    // alineamos a la derecha dentro del ancho de celda
+                    Console.Write(valor.PadLeft(cellWidth));
+                }
+                Console.Write(" ||");
+                Console.WriteLine();
+            }
+
+            Console.WriteLine(new string('=', totalWidth));
+            Console.WriteLine();
+        }
+
+        // ayudante para centrar
+        private string CentrarTexto(string texto, int anchoTotal)
+        {
+            if (texto.Length >= anchoTotal)
+                return texto;
+
+            int espacios = (anchoTotal - texto.Length) / 2;
+            return new string(' ', espacios) + texto + new string(' ', anchoTotal - texto.Length - espacios);
         }
     }
 }
