@@ -5,6 +5,8 @@ namespace Ejercicios_Colecciones
 {
     internal class AuxClass
     {
+
+        #region Metodos de salida para imprimir listas/matrices.
         // =============================================================
         // MÉTODO PARA IMPRIMIR LISTAS DE STRINGS
         // =============================================================
@@ -121,5 +123,160 @@ namespace Ejercicios_Colecciones
                    texto +
                    new string(' ', anchoTotal - texto.Length - espaciosIzquierda);
         }
+
+        #endregion
+
+        //=======================================================================================================0
+        //Metodos para el ejercicio 11. EXTRA
+        //=======================================================================================================0
+        #region EXTRA-Ejercicio 11
+
+        // --- COLECCIONES PRINCIPALES ---
+        private List<string> productos = new List<string>();
+        private Dictionary<string, int> stock = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        private Stack<string> historial = new Stack<string>();
+
+        // ------------------------------------------------------------
+        // i. Agregar un producto y su cantidad
+        // ------------------------------------------------------------
+        public void AgregarProducto()
+        {
+            string nombre = LeerTexto("Ingrese el nombre del producto: ");
+
+            int cantidad = LeerEnteroNoNegativo($"Ingrese la cantidad inicial de \"{nombre}\": ");
+
+            if (!ContieneProducto(nombre))
+                productos.Add(nombre);
+
+            if (stock.ContainsKey(nombre))
+                stock[nombre] += cantidad;
+            else
+                stock[nombre] = cantidad;
+
+            historial.Push($"[+] Agregado: {nombre} (+{cantidad}) - {DateTime.Now:HH:mm:ss}");
+            Console.WriteLine($"Se agregó/actualizó \"{nombre}\". Stock actual: {stock[nombre]}.\n");
+        }
+
+        // ------------------------------------------------------------
+        // ii. Vender un producto (restando stock)
+        // ------------------------------------------------------------
+        public void VenderProducto()
+        {
+            if (productos.Count == 0)
+            {
+                Console.WriteLine("No hay productos en el inventario.\n");
+                return;
+            }
+
+            string nombre = LeerTexto("Producto a vender: ");
+
+            if (!stock.ContainsKey(nombre))
+            {
+                Console.WriteLine($"El producto \"{nombre}\" no existe.\n");
+                return;
+            }
+
+            int disponible = stock[nombre];
+            if (disponible == 0)
+            {
+                Console.WriteLine($"No hay stock disponible de \"{nombre}\".\n");
+                return;
+            }
+
+            int cantidad = LeerEnteroEnRango($"Cantidad a vender (disponible: {disponible}): ", 1, disponible);
+            stock[nombre] -= cantidad;
+
+            historial.Push($"[-] Vendido: {nombre} (-{cantidad}) - {DateTime.Now:HH:mm:ss}"); //Manejo de horario 
+            Console.WriteLine($"Venta registrada. Stock restante de \"{nombre}\": {stock[nombre]}.\n");
+        }
+
+        // ------------------------------------------------------------
+        // iii. Mostrar inventario actual
+        // ------------------------------------------------------------
+        public void MostrarInventario()
+        {
+            if (productos.Count == 0)
+            {
+                Console.WriteLine("Inventario vacio.\n");
+                return;
+            }
+
+            Console.WriteLine("=== INVENTARIO ACTUAL ===");
+            foreach (var nombre in productos.OrderBy(p => p, StringComparer.OrdinalIgnoreCase))
+            {
+                int unidades = stock.ContainsKey(nombre) ? stock[nombre] : 0;
+                Console.WriteLine($"- {nombre,-20} => {unidades,4}");
+            }
+
+            int total = stock.Values.Sum();
+            Console.WriteLine($"------------------------------");
+            Console.WriteLine($"Total de unidades: {total}\n");
+        }
+
+        // ------------------------------------------------------------
+        // iv. Mostrar últimas N acciones
+        // ------------------------------------------------------------
+        public void MostrarUltimasAcciones(int cantidad)
+        {
+            if (historial.Count == 0)
+            {
+                Console.WriteLine("No hay acciones registradas.\n");
+                return;
+            }
+
+            Console.WriteLine($"=== ÚLTIMAS {Math.Min(cantidad, historial.Count)} ACCIONES ===");
+            foreach (string accion in historial.Take(cantidad))
+                Console.WriteLine(accion);
+            Console.WriteLine();
+        }
+
+        // ------------------------------------------------------------
+        // MÉTODOS AUXILIARES PRIVADOS
+        // ------------------------------------------------------------
+        private string LeerTexto(string mensaje)
+        {
+            while (true)
+            {
+                Console.Write(mensaje);
+                string input = Console.ReadLine()?.Trim() ?? "";
+                if (!string.IsNullOrWhiteSpace(input))
+                    return input;
+
+                Console.WriteLine("Entrada invalida. Intente nuevamente.\n");
+            }
+        }
+
+        private int LeerEnteroNoNegativo(string mensaje)
+        {
+            while (true)
+            {
+                Console.Write(mensaje);
+                string input = Console.ReadLine()?.Trim();
+                if (int.TryParse(input, out int numero) && numero >= 0)
+                    return numero;
+
+                Console.WriteLine("Debe ingresar un numero entero mayor o igual a 0.\n");
+            }
+        }
+
+        private int LeerEnteroEnRango(string mensaje, int min, int max)
+        {
+            while (true)
+            {
+                Console.Write(mensaje);
+                string input = Console.ReadLine()?.Trim();
+                if (int.TryParse(input, out int numero) && numero >= min && numero <= max)
+                    return numero;
+
+                Console.WriteLine($"Debe ingresar un numero entre {min} y {max}.\n");
+            }
+        }
+
+        private bool ContieneProducto(string nombre)
+        {
+            return productos.Any(p => string.Equals(p, nombre, StringComparison.OrdinalIgnoreCase));
+        }
+    #endregion
+
     }
 }

@@ -532,46 +532,86 @@ namespace Ejercicios_Colecciones
             #endregion
 
             #region Ejercicio 10
-            // Creamos una cola de clientes (Queue)
-            Queue<string> colaClientes = new Queue<string>();
-            
-            Console.WriteLine("===== SIMULADOR DE ATENCIÓN EN VENTANILLA =====\n");
+            //// Creamos una cola de clientes (Queue)
+            //Queue<string> colaClientes = new Queue<string>();
 
-            // --- a) Encolar nombres de clientes ---
+            //Console.WriteLine("===== SIMULADOR DE ATENCIÓN EN VENTANILLA =====\n");
+
+            //// --- a) Encolar nombres de clientes ---
+            //while (true)
+            //{
+            //    Console.Write("Ingrese el nombre del cliente (o 'fin' para terminar): ");
+            //    string nombre = Console.ReadLine()?.Trim();
+
+            //    if (string.IsNullOrWhiteSpace(nombre))
+            //    {
+            //        Console.WriteLine("Nombre invalido. Intente nuevamente.\n");
+            //        continue;
+            //    }
+
+            //    if (nombre.ToLower() == "fin")
+            //        break;// Estos ifs funcionan bien si unicamente hay una sola linea para ejecutar luego del if.
+
+            //    colaClientes.Enqueue(nombre);
+            //    Console.WriteLine($"Cliente '{nombre}' agregado a la cola. Total en espera: {colaClientes.Count}\n");
+            //}
+
+            //Console.Clear();
+            //Console.WriteLine("===== INICIO DE ATENCION =====\n");
+
+            //// --- b) Atender (desencolar) uno por uno ---
+            //while (colaClientes.Count > 0)
+            //{
+            //    // c) Mostrar quién está siendo atendido y cuántos quedan
+            //    string clienteAtendido = colaClientes.Dequeue(); // saca el primero
+            //    Console.WriteLine($"Atendiendo a: {clienteAtendido}");
+            //    Console.WriteLine($"Clientes restantes en la fila: {colaClientes.Count}\n");
+
+            //    // Simula el tiempo de atención
+            //    Thread.Sleep(1000);
+            //}
+
+            //Console.WriteLine("Todos los clientes fueron atendidos. Fin de la simulacion.");
+            #endregion
+
+            #region Ejercicio 11-EXTRA
+            //MENU DEL EJERCICIO.
+
             while (true)
             {
-                Console.Write("Ingrese el nombre del cliente (o 'fin' para terminar): ");
-                string nombre = Console.ReadLine()?.Trim();
+                Console.WriteLine("===== INVENTARIO =====");
+                Console.WriteLine("1) Agregar producto y cantidad");
+                Console.WriteLine("2) Vender producto");
+                Console.WriteLine("3) Mostrar inventario");
+                Console.WriteLine("4) Mostrar últimas 3 acciones");
+                Console.WriteLine("0) Salir");
+                Console.Write("Opción: ");
+                string opcion = Console.ReadLine()?.Trim();
 
-                if (string.IsNullOrWhiteSpace(nombre))
+                Console.Clear();
+
+                switch (opcion)
                 {
-                    Console.WriteLine("Nombre invalido. Intente nuevamente.\n");
-                    continue;
+                    case "1":
+                        aux.AgregarProducto();
+                        break;
+                    case "2":
+                        aux.VenderProducto();
+                        break;
+                    case "3":
+                        aux.MostrarInventario();
+                        break;
+                    case "4":
+                        aux.MostrarUltimasAcciones(3);
+                        break;
+                    case "0":
+                        Console.WriteLine("Saliendo del programa...");
+                        return;
+                    default:
+                        Console.WriteLine("Opción inválida. Intente nuevamente.\n");
+                        break;
                 }
-
-                if (nombre.ToLower() == "fin")
-                    break;// Estos ifs funcionan bien si unicamente hay una sola linea para ejecutar luego del if.
-
-                colaClientes.Enqueue(nombre);
-                Console.WriteLine($"Cliente '{nombre}' agregado a la cola. Total en espera: {colaClientes.Count}\n");
             }
-
-            Console.Clear();
-            Console.WriteLine("===== INICIO DE ATENCION =====\n");
-
-            // --- b) Atender (desencolar) uno por uno ---
-            while (colaClientes.Count > 0)
-            {
-                // c) Mostrar quién está siendo atendido y cuántos quedan
-                string clienteAtendido = colaClientes.Dequeue(); // saca el primero
-                Console.WriteLine($"Atendiendo a: {clienteAtendido}");
-                Console.WriteLine($"Clientes restantes en la fila: {colaClientes.Count}\n");
-
-                // Simula el tiempo de atención
-                Thread.Sleep(1000);
-            }
-
-            Console.WriteLine("Todos los clientes fueron atendidos. Fin de la simulacion.");
             #endregion
         }
 
