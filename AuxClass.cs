@@ -1,90 +1,125 @@
 ﻿using System;
 using System.Collections.Generic;
+
 namespace Ejercicios_Colecciones
 {
     internal class AuxClass
     {
-        //Metodo para imprimir matriz de strings.
-        public void ImprimirTabla(string titulo, List<string> elementos)
+        // =============================================================
+        // MÉTODO PARA IMPRIMIR LISTAS DE STRINGS
+        // =============================================================
+        public void ImprimirTabla(string titulo, List<string> listaDeTextos)
         {
             Console.WriteLine(new string('=', 70));
             Console.WriteLine($"|| {titulo,-64}||");
             Console.WriteLine(new string('=', 70));
 
-            if (elementos.Count == 0)
+            if (listaDeTextos.Count == 0)
             {
                 Console.WriteLine("|| (Sin elementos)".PadRight(68) + "||");
             }
             else
             {
                 // Calcular la longitud máxima del texto
-                int maxLen = 0;
-                foreach (var e in elementos)
-                    if (e.Length > maxLen) maxLen = e.Length;
+                int longitudMaxima = 0;
+                foreach (var texto in listaDeTextos)
+                    if (texto.Length > longitudMaxima)
+                        longitudMaxima = texto.Length;
 
-                // Definir el ancho de columna total (por estética)
-                int ancho = Math.Max(maxLen + 10, 60);
+                // Definir el ancho total por estética
+                int anchoTabla = Math.Max(longitudMaxima + 10, 60);
 
-                foreach (string p in elementos)
+                // Imprimir cada elemento centrado
+                foreach (string texto in listaDeTextos)
                 {
-                    // Centramos el texto
-                    int padding = (ancho - p.Length) / 2;
-                    string linea = "||" + new string(' ', padding) + p + new string(' ', ancho - p.Length - padding) + "||";
+                    int espaciosLaterales = (anchoTabla - texto.Length) / 2;
+                    string linea = "||" + new string(' ', espaciosLaterales) + texto +
+                                   new string(' ', anchoTabla - texto.Length - espaciosLaterales) + "||";
                     Console.WriteLine(linea);
                 }
             }
+
             Console.WriteLine(new string('=', 70));
             Console.WriteLine();
         }
 
-        // método para imprimir matrices de enteros.
-        public void ImprimirTabla(string titulo, int[,] matriz)
+        // =============================================================
+        // MÉTODO PARA IMPRIMIR MATRICES DE ENTEROS
+        // =============================================================
+        public void ImprimirTabla(string titulo, int[,] matrizEnteros)
         {
-            int filas = matriz.GetLength(0);
-            int cols = matriz.GetLength(1);
+            int cantidadFilas = matrizEnteros.GetLength(0);
+            int cantidadColumnas = matrizEnteros.GetLength(1);
 
-            // ancho de cada celda (4 es suficiente: " 35" o "-- ")
-            int cellWidth = 4;
+            int anchoCelda = 4; // ancho de cada número
+            int anchoTotal = 3 + cantidadColumnas * anchoCelda + 3;
 
-            // ancho total: borde izq "|| " + cols*cw + " ||"
-            int totalWidth = 3 + cols * cellWidth + 3; // 3 = "|| ", 3 = " ||"
-
-            // línea superior
-            Console.WriteLine(new string('=', totalWidth));
-
-            // título centrado según el ancho real
-            string tituloCentrado = CentrarTexto($" {titulo} ", totalWidth);
+            Console.WriteLine(new string('=', anchoTotal));
+            string tituloCentrado = CentrarTexto($" {titulo} ", anchoTotal);
             Console.WriteLine(tituloCentrado);
+            Console.WriteLine(new string('=', anchoTotal));
 
-            // segunda línea
-            Console.WriteLine(new string('=', totalWidth));
-
-            // filas
-            for (int i = 0; i < filas; i++)
+            for (int fila = 0; fila < cantidadFilas; fila++)
             {
                 Console.Write("|| ");
-                for (int j = 0; j < cols; j++)
+                for (int columna = 0; columna < cantidadColumnas; columna++)
                 {
-                    string valor = matriz[i, j] == -1 ? "--" : matriz[i, j].ToString();
-                    // alineamos a la derecha dentro del ancho de celda
-                    Console.Write(valor.PadLeft(cellWidth));
+                    string valorCelda = matrizEnteros[fila, columna] == -1 ? "--" : matrizEnteros[fila, columna].ToString();
+                    Console.Write(valorCelda.PadLeft(anchoCelda));
                 }
                 Console.Write(" ||");
                 Console.WriteLine();
             }
 
-            Console.WriteLine(new string('=', totalWidth));
+            Console.WriteLine(new string('=', anchoTotal));
             Console.WriteLine();
         }
 
-        // ayudante para centrar
+        // =============================================================
+        // MÉTODO PARA IMPRIMIR MATRICES DE CARACTERES
+        // =============================================================
+        public void ImprimirTabla(string titulo, char[,] matrizCaracteres)
+        {
+            int cantidadFilas = matrizCaracteres.GetLength(0);
+            int cantidadColumnas = matrizCaracteres.GetLength(1);
+
+            int anchoCelda = 3; // espacio por carácter
+            int anchoTotal = 3 + cantidadColumnas * anchoCelda + 3;
+
+            Console.WriteLine(new string('=', anchoTotal));
+            string tituloCentrado = CentrarTexto($" {titulo} ", anchoTotal);
+            Console.WriteLine(tituloCentrado);
+            Console.WriteLine(new string('=', anchoTotal));
+
+            for (int fila = 0; fila < cantidadFilas; fila++)
+            {
+                Console.Write("|| ");
+                for (int columna = 0; columna < cantidadColumnas; columna++)
+                {
+                    char caracter = matrizCaracteres[fila, columna] == '\0' ? ' ' : matrizCaracteres[fila, columna];
+                    Console.Write(caracter.ToString().PadLeft(anchoCelda));
+                }
+                Console.Write(" ||");
+                Console.WriteLine();
+            }
+
+            Console.WriteLine(new string('=', anchoTotal));
+            Console.WriteLine();
+        }
+
+
+        // =============================================================
+        // MÉTODO AUXILIAR PARA CENTRAR TEXTO
+        // =============================================================
         private string CentrarTexto(string texto, int anchoTotal)
         {
             if (texto.Length >= anchoTotal)
                 return texto;
 
-            int espacios = (anchoTotal - texto.Length) / 2;
-            return new string(' ', espacios) + texto + new string(' ', anchoTotal - texto.Length - espacios);
+            int espaciosIzquierda = (anchoTotal - texto.Length) / 2;
+            return new string(' ', espaciosIzquierda) +
+                   texto +
+                   new string(' ', anchoTotal - texto.Length - espaciosIzquierda);
         }
     }
 }

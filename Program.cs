@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Collections;
+using System.ComponentModel.DataAnnotations.Schema;
 using System.Diagnostics;
+using System.Numerics;
 using System.Reflection.PortableExecutable;
 
 namespace Ejercicios_Colecciones
@@ -309,20 +311,20 @@ namespace Ejercicios_Colecciones
             #endregion
 
             #region Ejercicio 7
-            //matriz de tablas de multiplicar del 1 al 9.
+            ////matriz de tablas de multiplicar del 1 al 9.
 
             //int[,] matriz = new int[10, 10];
 
 
             ////cargando matriz del 0 al 9
-            //for (int i = 0; i < matriz.GetLength(0); i++) 
+            //for (int i = 0; i < matriz.GetLength(0); i++)
             //{
             //    matriz[i, 0] = i;
             //    matriz[0, i] = i;
             //}
 
-            ////Cargando toda la matriz.
-            //for(int fila = 1; fila < matriz.GetLength(0); fila++)
+            ////Cargando toda la matriz con sus resultados de operacion.
+            //for (int fila = 1; fila < matriz.GetLength(0); fila++)
             //{
             //    for (int col = 1; col < matriz.GetLength(1); col++)
             //    {
@@ -336,9 +338,240 @@ namespace Ejercicios_Colecciones
             #endregion
 
             #region Ejercicio 8
-            string[,] matriz = new string[10,10];
+            // // Constantes
+            // const int TAM = 10;
+            // const int LIMITE_FALLOS = 3;
+            // const int EQUIS = 25;
 
+            // // Validación por si cambian las EQUIS
+            // int maxPermitido = (TAM * TAM) / 2;
+            // int cantidadX = Math.Min(EQUIS, maxPermitido);
 
+            // //Declaramos la matriz tablero.
+            // char[,] tablero = new char[TAM, TAM];
+
+            // // Inicializar el tablero con  '*'
+            // for (int fila = 0; fila < TAM; fila++)
+            //     for (int col = 0; col < TAM; col++)
+            //         tablero[fila, col] = '*';
+
+            // // Colocar X's aleatorias sin repetir el lugar.
+            // Random random = new Random();
+            // int colocadas = 0;
+            // while (colocadas < cantidadX)
+            // {
+            //     int fila = random.Next(0, TAM);
+            //     int col = random.Next(0, TAM);
+
+            //     if (tablero[fila, col] != 'X')
+            //     {
+            //         tablero[fila, col] = 'X';
+            //         colocadas++;
+            //     }
+            // }
+
+            // // Implementación del "juego"
+            // int aciertos = 0;
+            // int fallos = 0;
+
+            // Console.WriteLine("=== BUSCA LAS X (tablero 10x10) ===");
+            // Console.WriteLine($"Se escondieron {cantidadX} X. Tenés {LIMITE_FALLOS} intentos de fallo.\n");
+
+            // while (aciertos < cantidadX && fallos < LIMITE_FALLOS)
+            // {
+            //     Console.Write("Filas 0-9. Ingresá fila: ");
+            //     string filaInput = Console.ReadLine()?.Trim();
+            //     Console.Write("Columnas 0-9. Ingresá columna: ");
+            //     string colInput = Console.ReadLine()?.Trim();
+
+            //     if (!int.TryParse(filaInput, out int fila) ||
+            //         !int.TryParse(colInput, out int columna) ||
+            //         fila < 0 || fila >= TAM || columna < 0 || columna >= TAM)
+            //     {
+            //         Console.WriteLine("Entrada inválida. Debe ser un número entre 0 y 9 para fila y columna.\n");
+            //         continue; // Para que no le consuma un intento.
+            //     }
+            //     char celda = tablero[fila, columna];
+
+            //     if (celda == 'x' || celda == 'o')
+            //     {
+            //         Console.WriteLine("Ya intentaste esa posición. Elegí otra.\n");
+            //         continue; // no consume intento ni suma acierto.
+            //     }
+
+            //     if (celda == 'X')
+            //     {
+            //         tablero[fila, columna] = 'x'; // marcamos como encontrada.
+            //         aciertos++;
+            //         Console.WriteLine($"¡Acierto! Te faltan {cantidadX - aciertos} X por encontrar.\n");
+            //     }
+            //     else //caso '*'
+            //     {
+            //         tablero[fila, columna] = 'o'; // marcamos fallo solo para evitar repetir.
+            //         fallos++;
+            //         Console.WriteLine($"Fallaste. Intentos restantes: {LIMITE_FALLOS - fallos}\n");
+            //     }
+            // }
+
+            // // Armar matriz FINAL solo con 'X' y '*'
+            // char[,] tableroFinal = new char[TAM, TAM];
+            // for (int fila = 0; fila < TAM; fila++)
+            // {
+            //     for (int col = 0; col < TAM; col++)
+            //     {
+            //         tableroFinal[fila, col] = (tablero[fila, col] == 'X' || tablero[fila, col] == 'x') ? 'X' : '*';
+            //     }
+            // }
+
+            // Console.WriteLine(aciertos == cantidadX
+            //     ? "¡Ganaste! Encontraste todas las X.\n"
+            //     : "Fin del juego: te quedaste sin intentos.\n");
+
+            // //Utilizo mi metodo aux. para mostrar la matriz char.
+            //aux.ImprimirTabla("Tablero final (X reveladas)", tableroFinal);
+
+            #endregion
+
+            #region Ejercicio 9
+            ////  Diccionario donde la clave es el nombre del alumno y el valor es su nota.
+            //Dictionary<string, double> calificaciones = new Dictionary<string, double>();
+
+            //Console.WriteLine("===== GESTOR DE CALIFICACIONES =====");
+
+            //// --- A. Agregar alumnos y sus notas ---
+            //while (true)
+            //{
+            //    Console.Write("Ingrese el nombre del alumno (o 'fin' para terminar): ");
+            //    string nombre = Console.ReadLine()?.Trim();
+
+            //    if (string.IsNullOrWhiteSpace(nombre))
+            //    {
+            //        Console.WriteLine("Nombre inválido. Intente nuevamente.");
+            //        continue;
+            //    }
+
+            //    if (nombre.ToLower() == "fin")
+            //        break;
+
+            //    Console.Write($"Ingrese la nota de {nombre}: ");
+            //    string notaInput = Console.ReadLine();
+
+            //    if (!double.TryParse(notaInput, out double nota) || nota < 0 || nota > 10)
+            //    {
+            //        Console.WriteLine("Nota inválida. Debe ser un número entre 0 y 10.\n");
+            //        continue;
+            //    }
+
+            //    if (calificaciones.ContainsKey(nombre))
+            //    {
+            //        Console.WriteLine("Ese alumno ya existe. ¿Desea actualizar su nota? (s/n)");
+            //        string opcion = Console.ReadLine()?.Trim().ToLower();
+            //        if (opcion == "s")
+            //        {
+            //            calificaciones[nombre] = nota;
+            //            Console.WriteLine($"Nota de {nombre} actualizada a {nota:F2}.\n");
+            //        }
+            //    }
+            //    else
+            //    {
+            //        calificaciones.Add(nombre, nota);
+            //        Console.WriteLine($"Alumno {nombre} agregado con nota {nota:F2}.\n"); //F2 trunquea a 2 decimales el resultado.
+            //    }
+            //}
+
+            //Console.Clear();
+            //Console.WriteLine("===== RESULTADOS DEL CURSO =====\n");
+
+            //if (calificaciones.Count == 0) // En caso de que se cierre el programa y no registre ningun alumno.
+            //{
+            //    Console.WriteLine("No se ingresaron alumnos.");
+            //    return;
+            //}
+
+            //// --- B. Promedio general ---
+            //double promedio = calificaciones.Values.Average(); // Values(valores) devuelve la coleccion pero solo con las notas
+            //                                                   // El método .Average() es una función de LINQ (System.Linq)
+            //                                                   // que calcula el promedio de los elementos numéricos en una colección.Muy bueno. 
+            //Console.WriteLine($"Promedio general del curso: {promedio:F2}\n");
+
+            //// --- C. Alumno con mejor y peor nota ---
+            //double notaMax = double.MinValue;
+            //double notaMin = double.MaxValue;
+            //string mejorAlumno = "";
+            //string peorAlumno = "";
+
+            //foreach (var par in calificaciones)
+            //{
+            //    string alumno = par.Key;
+            //    double nota = par.Value;
+
+            //    if (nota > notaMax)
+            //    {
+            //        notaMax = nota;
+            //        mejorAlumno = alumno;
+            //    }
+
+            //    if (nota < notaMin)
+            //    {
+            //        notaMin = nota;
+            //        peorAlumno = alumno;
+            //    }
+            //}
+
+            //Console.WriteLine($"Alumno con mejor nota: {mejorAlumno} ({notaMax:F2})");
+            //Console.WriteLine($"Alumno con peor nota: {peorAlumno} ({notaMin:F2})\n");
+
+            //// --- Mostrar todos los alumnos y sus notas ---
+            //Console.WriteLine("===== LISTA DE ALUMNOS =====");
+            //foreach (var par in calificaciones)
+            //{
+            //    Console.WriteLine($"- {par.Key,-15} => {par.Value:F2}");
+            //}
+
+            //Console.WriteLine("\nPrograma finalizado.");
+            #endregion
+
+            #region Ejercicio 10
+            // Creamos una cola de clientes (Queue)
+            Queue<string> colaClientes = new Queue<string>();
+            
+            Console.WriteLine("===== SIMULADOR DE ATENCIÓN EN VENTANILLA =====\n");
+
+            // --- a) Encolar nombres de clientes ---
+            while (true)
+            {
+                Console.Write("Ingrese el nombre del cliente (o 'fin' para terminar): ");
+                string nombre = Console.ReadLine()?.Trim();
+
+                if (string.IsNullOrWhiteSpace(nombre))
+                {
+                    Console.WriteLine("Nombre invalido. Intente nuevamente.\n");
+                    continue;
+                }
+
+                if (nombre.ToLower() == "fin")
+                    break;// Estos ifs funcionan bien si unicamente hay una sola linea para ejecutar luego del if.
+
+                colaClientes.Enqueue(nombre);
+                Console.WriteLine($"Cliente '{nombre}' agregado a la cola. Total en espera: {colaClientes.Count}\n");
+            }
+
+            Console.Clear();
+            Console.WriteLine("===== INICIO DE ATENCION =====\n");
+
+            // --- b) Atender (desencolar) uno por uno ---
+            while (colaClientes.Count > 0)
+            {
+                // c) Mostrar quién está siendo atendido y cuántos quedan
+                string clienteAtendido = colaClientes.Dequeue(); // saca el primero
+                Console.WriteLine($"Atendiendo a: {clienteAtendido}");
+                Console.WriteLine($"Clientes restantes en la fila: {colaClientes.Count}\n");
+
+                // Simula el tiempo de atención
+                Thread.Sleep(1000);
+            }
+
+            Console.WriteLine("Todos los clientes fueron atendidos. Fin de la simulacion.");
             #endregion
         }
 
